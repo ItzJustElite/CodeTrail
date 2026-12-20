@@ -1,0 +1,96 @@
+/* Hallmark · base.css · Floor rules bound to every output · v2.0.0 */
+html,
+body {
+  overflow-x: clip;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--ct-text-base);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ct-font-ui);
+  font-size: var(--ct-text-base);
+  color: var(--ct-text);
+  background: var(--ct-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ct-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--ct-accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border-radius: var(--ct-radius-control);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--ct-font-mono);
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ct-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ct-accent) 25%, transparent);
+}
+
+.container {
+  width: min(1440px, calc(100% - 128px));
+  margin: 0 auto;
+}

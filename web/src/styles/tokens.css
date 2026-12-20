@@ -1,0 +1,189 @@
+/* Hallmark · stamp: scope: app · theme: console-warm (by request) · genre: modern-minimal · brandkit.md locked system · v2.0.0 */
+:root {
+  /* Brandkit § 3.1 brand and neutral palette — warmed for editorial feel */
+  --ct-bg: #F2EFE9;
+  --ct-surface: #F8F6F1;
+  --ct-surface-raised: #F8F6F1;
+  --ct-border: #D1CCC2;
+  --ct-border-strong: #AAA49A;
+  --ct-text: #242321;
+  --ct-text-muted: #6E6A63;
+  --ct-accent: #E99A27;
+  --ct-accent-hover: #CF7E10;
+  --ct-accent-text: #A85D0A;
+  --ct-accent-subtle: #F7E8D0;
+  --ct-on-accent: #201C16;
+  --ct-danger: #DC2626;
+  --ct-bg-error: #FDF2F2;
+  --ct-border-error: #F2D6D6;
+  --ct-text-error: #8F1D1D;
+
+  /* Brandkit § 3.2 evidence colours */
+  --ct-evidence-static: #2563EB;
+  --ct-evidence-inferred: #7C3AED;
+  --ct-evidence-runtime: #15803D;
+  --ct-evidence-unresolved: #6B7280;
+
+  /* Graph surface colours */
+  --ct-bg-node: #F8F6F1;
+  --ct-border-node: #D1CCC2;
+  --ct-border-node-caller: #C9C4BA;
+  --ct-bg-node-caller: #F5F2EC;
+  --ct-border-node-callee: #E0D7C8;
+  --ct-bg-node-callee: #FBF7EF;
+  --ct-shadow-node-selected: rgba(233, 154, 39, 0.16);
+  --ct-bg-handle: #BFB5A3;
+  --ct-border-handle: #9A8E7E;
+  --ct-border-legend: #BFB5A3;
+  --ct-border-symbol: #E0DCD4;
+  --ct-bg-symbol-hover: #ECE9E2;
+  --ct-bg-pill: #F8F6F1;
+  --ct-bg-pill-transitive: #F5F2EC;
+  --ct-bg-pill-potential: #F8F5EE;
+  --ct-bg-impact-group: #F8F6F1;
+  --ct-bg-impact-group-potential: #F8F5EE;
+  --ct-bg-subpanel: #F8F6F1;
+  --ct-bg-source: #EBE8E1;
+  --ct-text-source-line: #8A847A;
+  --ct-bg-evidence: #EBE8E1;
+  --ct-text-evidence: #4F4B44;
+  --ct-border-empty: #CFC9BF;
+
+  /* Brandkit § 4 typography */
+  --ct-font-ui: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ct-font-display: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ct-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Brandkit § 4 scale — editorial, larger heads */
+  --ct-text-xs: 11px;
+  --ct-text-sm: 13px;
+  --ct-text-base: 15px;
+  --ct-text-lg: 20px;
+  --ct-text-xl: 32px;
+  --ct-text-display: clamp(52px, 7vw, 104px);
+
+  /* Brandkit § 6 shape and spacing */
+  --ct-radius-control: 4px;
+  --ct-radius-card: 6px;
+  --ct-rule-hair: 1px;
+
+  /* App screen scale (Hallmark craft § 3) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* Motion (Hallmark craft § 5) — minimal, functional only */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z levels (Hallmark craft § 3) */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ct-bg: #0F1114;
+    --ct-surface: #171A1F;
+    --ct-surface-raised: #1E2228;
+    --ct-border: #2A2E35;
+    --ct-border-strong: #3A404A;
+    --ct-text: #ECEAE5;
+    --ct-text-muted: #A09A8E;
+    --ct-accent: #F59E0B;
+    --ct-accent-hover: #E2A52E;
+    --ct-accent-text: #FBBF24;
+    --ct-accent-subtle: #2A1D08;
+    --ct-on-accent: #0F1114;
+    --ct-danger: #F87171;
+    --ct-bg-error: #2A1616;
+    --ct-border-error: #5A2A2A;
+    --ct-text-error: #F7B4B4;
+    --ct-evidence-static: #60A5FA;
+    --ct-evidence-inferred: #A78BFA;
+    --ct-evidence-runtime: #4ADE80;
+    --ct-evidence-unresolved: #9CA3AF;
+    --ct-bg-node: #1C2027;
+    --ct-border-node: #3A404A;
+    --ct-border-node-caller: #304055;
+    --ct-bg-node-caller: #18202A;
+    --ct-border-node-callee: #4A3A24;
+    --ct-bg-node-callee: #231D16;
+    --ct-shadow-node-selected: rgba(245, 158, 11, 0.10);
+    --ct-bg-handle: #7A756D;
+    --ct-border-handle: #5A5550;
+    --ct-border-legend: #6A655F;
+    --ct-border-symbol: #2A2F37;
+    --ct-bg-symbol-hover: #1D2229;
+    --ct-bg-pill: #1C2027;
+    --ct-bg-pill-transitive: #1E2228;
+    --ct-bg-pill-potential: #211C2A;
+    --ct-bg-impact-group: #1C2027;
+    --ct-bg-impact-group-potential: #1A1814;
+    --ct-bg-subpanel: #1C2027;
+    --ct-bg-source: #171A1F;
+    --ct-text-source-line: #6F695F;
+    --ct-bg-evidence: #1A1E24;
+    --ct-text-evidence: #CFC8BC;
+    --ct-border-empty: #3A404A;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ct-bg: #0F1114;
+  --ct-surface: #171A1F;
+  --ct-surface-raised: #1E2228;
+  --ct-border: #2A2E35;
+  --ct-border-strong: #3A404A;
+  --ct-text: #ECEAE5;
+  --ct-text-muted: #A09A8E;
+  --ct-accent: #F59E0B;
+  --ct-accent-hover: #E2A52E;
+  --ct-accent-text: #FBBF24;
+  --ct-accent-subtle: #2A1D08;
+  --ct-on-accent: #0F1114;
+  --ct-danger: #F87171;
+  --ct-bg-error: #2A1616;
+  --ct-border-error: #5A2A2A;
+  --ct-text-error: #F7B4B4;
+  --ct-evidence-static: #60A5FA;
+  --ct-evidence-inferred: #A78BFA;
+  --ct-evidence-runtime: #4ADE80;
+  --ct-evidence-unresolved: #9CA3AF;
+  --ct-bg-node: #1C2027;
+  --ct-border-node: #3A404A;
+  --ct-border-node-caller: #304055;
+  --ct-bg-node-caller: #18202A;
+  --ct-border-node-callee: #4A3A24;
+  --ct-bg-node-callee: #231D16;
+  --ct-shadow-node-selected: rgba(245, 158, 11, 0.10);
+  --ct-bg-handle: #7A756D;
+  --ct-border-handle: #5A5550;
+  --ct-border-legend: #6A655F;
+  --ct-border-symbol: #2A2F37;
+  --ct-bg-symbol-hover: #1D2229;
+  --ct-bg-pill: #1C2027;
+  --ct-bg-pill-transitive: #1E2228;
+  --ct-bg-pill-potential: #211C2A;
+  --ct-bg-impact-group: #1C2027;
+  --ct-bg-impact-group-potential: #1A1814;
+  --ct-bg-subpanel: #1C2027;
+  --ct-bg-source: #171A1F;
+  --ct-text-source-line: #6F695F;
+  --ct-bg-evidence: #1A1E24;
+  --ct-text-evidence: #CFC8BC;
+  --ct-border-empty: #3A404A;
+}

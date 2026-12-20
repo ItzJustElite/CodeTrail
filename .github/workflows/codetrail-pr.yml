@@ -1,0 +1,89 @@
+name: CodeTrail PR Impact
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  impact:
+    name: Analyze changed symbols
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CodeTrail
+        run: |
+          python -m pip install -U pip
+          python -m pip install -e "."
+
+      - name: Analyze repository
+        run: python -m codetrail analyze . --format json
+
+      - name: Build PR impact report
+        id: impact
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CODETRAIL_GITHUB_SOURCE_BASE: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # The base commit can be missing on stale forks; fetch it explicitly.
+          git fetch --no-tags origin "$BASE_SHA"
+          python -m codetrail pr-impact . \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --format markdown \
+            --output .codetrail/pr-impact.md
+          {
+            echo 'body<<CODETRAIL_EOF'
+            cat .codetrail/pr-impact.md
+            echo 'CODETRAIL_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish or update PR comment
+        uses: actions/github-script@v7
+        env:
+          IMPACT_BODY: ${{ steps.impact.outputs.body }}
+        with:
+          script: |
+            const marker = '<!-- codetrail-impact -->';
+            const body = `${marker}\n${process.env.IMPACT_BODY || ''}`.slice(0, 65536);
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.find((comment) =>
+              comment.user && comment.user.type === 'Bot' && comment.body && comment.body.includes(marker)
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }
